@@ -12,12 +12,12 @@ help:
 build:
 	docker build -t $(IMAGE_NAME) .
 
-run: build
+run: clean build
 	@echo "Creating volume if needed..."
 	-docker volume create form-data
 	@echo "Starting server..."
-	docker run -d --name $(IMAGE_NAME) -p 8080:80 -v form-data:/app/data $(IMAGE_NAME)
-	@echo "Done. Open http://localhost:8080"
+	docker run -d --name $(IMAGE_NAME) -p 8082:80 -v form-data:/app/data $(IMAGE_NAME)
+	@echo "Done. Open http://localhost:8082"
 
 down:
 	-docker stop $(IMAGE_NAME)
